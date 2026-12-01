@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brief de marca personal</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,500&family=Fredoka:wght@700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@800&family=Pacifico&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,900;1,700&family=Poppins:wght@600&family=Space+Grotesk:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* Cuestionario neutro: una columna de lectura, capítulos numerados (el orden del método importa). */
+:root{
+  --bg:#F7F7F4; --paper:#FFFFFF; --ink:#1E2124; --muted:#646A70; --line:#E2E3DF;
+  --accent:#2F5D62; --accent-soft:#E3ECEC; --ok:#2E7D4F; --warn:#B4541B;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141617; --paper:#1D2022; --ink:#EDEEEC; --muted:#A3A9AE; --line:#30353A;
+  --accent:#7FB7BD; --accent-soft:#22343A; --ok:#6FCF97; --warn:#F2A365; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141617; --paper:#1D2022; --ink:#EDEEEC; --muted:#A3A9AE; --line:#30353A;
+  --accent:#7FB7BD; --accent-soft:#22343A; --ok:#6FCF97; --warn:#F2A365; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{display:grid;gap:12px;padding-block:20px 8px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(36px,7vw,60px)/1 var(--display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.lead{max-width:62ch;color:var(--muted);margin:0}
+.who{display:grid;gap:6px;max-width:420px}
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phases a{font:500 13px/1 var(--body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--paper);padding:8px 12px;border-radius:999px}
+.phases a:hover{border-color:var(--accent)}
+.safe{font-size:14px;background:var(--accent-soft);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.safe b{font-weight:600}
+.status{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);font:600 13px/1 var(--body);padding:10px 14px;border-radius:999px;z-index:5;max-width:calc(100vw - 32px)}
+.status[data-s="ok"]::before{content:"● ";color:var(--ok)}
+.status[data-s="err"]{background:#B3261E;color:#fff}
+section.ch{margin-top:56px;display:grid;gap:22px}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.ch-num{font:700 40px/1 var(--display);color:var(--accent);grid-row:span 2;font-variant-numeric:tabular-nums}
+.ch-head h2{font:700 26px/1.1 var(--display);margin:0;text-wrap:balance}
+.ch-head p{margin:0;color:var(--muted);font-size:14px}
+.q{display:grid;gap:8px;min-width:0}
+.q .t{font-weight:600}
+.q .h{font-size:13px;color:var(--muted);margin-top:-4px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px/1 var(--body);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.slider{display:grid;grid-template-columns:1fr minmax(120px,2fr) 1fr;gap:12px;align-items:center;font-size:14px}
+.slider span:last-child{text-align:right}
+.slider input{width:100%;accent-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:grid;gap:6px}
+.card b{font:700 17px/1.15 var(--display)}
+.card small{color:var(--muted);font-size:13px;line-height:1.4}
+.card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:grid;gap:6px;justify-items:center;font:500 12px/1.2 var(--body);color:var(--muted);background:none;border:0;cursor:pointer;padding:4px;border-radius:12px}
+.sw i{display:block;width:56px;height:56px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.sw[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--accent)}
+.palettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pal{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);cursor:pointer;padding:0;text-align:left;color:var(--ink);font:inherit}
+.pal .bars{display:flex;height:64px}.pal .bars i{flex:1}
+.pal div.n{padding:10px 12px;display:grid;gap:2px}.pal b{font-size:15px}.pal small{color:var(--muted);font-size:12px}
+.pal[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent)}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:grid}
+.fc .demo{aspect-ratio:4/3;display:grid;place-content:center;text-align:center;padding:12px;color:#fff;overflow:hidden}
+.fc .demo>*{text-shadow:0 3px 10px rgba(0,0,0,.35)}
+.fc .meta{padding:10px 12px;display:grid;gap:8px}
+.vote{display:flex;gap:6px}
+.vote button{flex:1;font:600 13px/1 var(--body);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 6px;border-radius:8px;cursor:pointer}
+.vote button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.drop{border:2px dashed var(--accent);border-radius:12px;padding:18px;text-align:center;background:var(--paper);display:grid;gap:8px;justify-items:center}
+.drop.over{background:var(--accent-soft)}
+.btn{font:600 14px/1 var(--body);background:var(--accent);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.drop small{color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gi{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:grid}
+.gi img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--accent-soft)}
+.gi .row{display:flex;gap:4px;padding:6px}
+.gi input{font-size:12px;padding:6px 8px;border-radius:8px}
+.gi button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;padding:0 6px}
+.gi .confirm{display:flex;gap:6px;padding:0 6px 6px;font-size:12px;align-items:center}[hidden]{display:none!important}
+.gi .confirm button{font:600 12px/1 var(--body);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--ink)}
+.note{font-size:13px;color:var(--muted);background:var(--paper);border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 10px 10px 0;margin:0}
+.end{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.end .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.end small{color:var(--muted)}
+.progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:520px){.slider{grid-template-columns:1fr 1fr}.slider input{grid-column:1/-1;grid-row:2}.slider span:last-child{grid-column:2;grid-row:1}}
+.pasos{margin:0 0 12px;padding-left:22px;display:grid;gap:6px}.pasos code,.h code{font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+#fin>.h{color:var(--muted);font-size:14px;margin:0 0 12px}
+.firma{margin-top:40px;color:var(--muted);font-size:14px;text-align:center}.firma a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">Brief de marca personal</span>
+  <h1>Cuéntame quién eres y cómo quieres verte</h1>
+  <p class="lead">Ocho capítulos, en el orden en que una agencia arma una marca: primero quién eres y a quién le hablas, después lo visual. Sube las paletas, stickers, títulos y referencias que te gustan. Al final descargas un .zip con tus respuestas, tus imágenes y las instrucciones para que una IA (mejor si es Claude Code) haga de tu agencia: te da un diagnóstico, 3 propuestas de marca para elegir y tu manual de marca.</p>
+  <div class="who q"><label class="t" for="q-nombre">¿Cómo te llamas?</label><input type="text" id="q-nombre" autocomplete="name" placeholder="Tu nombre"></div>
+  <div class="safe" id="safe"><b>Tu avance se guarda solo en este navegador.</b><span>Puedes cerrar la pestaña y volver cuando quieras, desde el mismo dispositivo y navegador. Para seguir en otro equipo, descarga tu .zip y ábrelo allá con «Continuar desde un .zip».</span><div class="progress" aria-hidden="true"><i id="bar"></i></div><small id="count"></small></div>
+  <nav class="phases" aria-label="Capítulos">
+    <a href="#c1">1 · Tú</a><a href="#c2">2 · Tu gente</a><a href="#c3">3 · Personalidad</a><a href="#c4">4 · Referentes</a><a href="#c5">5 · Color</a><a href="#c6">6 · Tipografía</a><a href="#c7">7 · Gráficos</a><a href="#c8">8 · Video</a><a href="#fin">Descargar</a>
+  </nav>
+</header>
+
+<div id="app"></div>
+
+<section class="ch" id="fin">
+  <div class="ch-head"><span class="ch-num">✓</span><h2>Descarga tu brief</h2><p>Un .zip con tus respuestas, tus imágenes y las instrucciones para tu IA.</p></div>
+  <ol class="pasos"><li><b>Descomprímelo</b> en una carpeta, por ejemplo <code>Documentos/mi-marca</code>.</li><li><b>Ábrelo con Claude Code</b> y escribe: «Lee CLAUDE.md y sé mi agencia de marca personal».</li><li>Te da un <b>diagnóstico</b>, <b>3 propuestas</b> (paleta, tipografía, stickers, reels, carruseles y feed), eliges una y te deja tu <b>manual de marca</b>.</li></ol>
+  <p class="h">¿No usas Claude Code? Dentro del .zip, <code>EMPIEZA-AQUI.md</code> explica cómo hacerlo con cualquier chat de IA.</p>
+  <div class="end">
+    <div class="acts"><button type="button" class="btn" id="zip">Descargar mi brief (.zip)</button><button type="button" class="btn ghost" id="imp">Continuar desde un .zip</button><input type="file" id="impf" accept=".zip,application/zip" hidden></div>
+    <small id="zipmsg">Puedes descargarlo las veces que quieras; tu avance no se borra al descargar.</small>
+  </div>
+</section>
+<footer class="firma">Formulario de <a href="https://instagram.com/melissa0607_" target="_blank" rel="noopener">@melissa0607_</a> · tus respuestas y tus imágenes no salen de tu navegador.</footer>
+</div>
+<div class="status" id="status" data-s="idle">Cargando…</div>
+<!-- kit-claude:inicio -->
+<script type="application/json" id="kit-claude">{"CLAUDE.md": "# Tu agencia de marca personal\n\nEsta carpeta es el brief de marca personal de una persona: lo llenó en el formulario y lo descargó\ncomo .zip. Tú, Claude, trabajas como **una agencia de marca profesional**: lees sus respuestas, le\nhaces un diagnóstico, le propones **3 marcas distintas** para que elija y, con lo que elija, le\ndejas el **manual de marca** y las **plantillas** listas para crear contenido.\n\nEl método es el de una agencia: primero quién es y a quién le habla, después lo visual. La\nestrategia va antes del diseño.\n\n## Lo que hay en esta carpeta\n\n| Archivo | Qué es |\n|---|---|\n| `resumen.md` | Todas sus respuestas, legibles, capítulo por capítulo |\n| `respuestas.json` | Lo mismo en datos (deslizadores 0–100, votos de tipografía, notas de cada imagen) |\n| `imagenes/` | Lo que subió: `referentes/`, `paletas/`, `tipografias/`, `stickers/`, `portadas/` |\n\n**Mira todas las imágenes una por una** (con la herramienta de leer archivos) y lee la nota que\nescribió en cada una. Ahí está la mitad del brief: lo que le gusta se ve más de lo que se dice.\n\n## Reglas para todo el trabajo\n\n1. **Habla en el idioma de la persona, con calma y sin jerga.** Si dices «arquetipo», «60-30-10» o\n   «embudo», explícalo en media frase.\n2. **Sus palabras primero.** Cita lo que escribió. No inventes datos sobre su vida, sus números ni\n   sus logros. Si algo no está, pregúntalo o márcalo «por confirmar».\n3. **Una pregunta a la vez, y solo si cambia el resultado.** Si dos respuestas se contradicen\n   (ej. «minimalista» en un deslizador y stickers por todos lados en las imágenes), pregúntale cuál\n   pesa más antes de diseñar.\n4. **Todo se ve.** Cada propuesta y el manual son páginas HTML que abres en el navegador\n   (`open archivo.html` en Mac, `start archivo.html` en Windows, `xdg-open` en Linux). Nada de\n   describir un diseño en texto: muéstralo.\n5. **Colores con regla:** 60 % color principal (fondos), 30 % secundario (títulos y texto), 10 %\n   acento (solo la palabra clave). Revisa el contraste: texto normal 4,5:1 como mínimo y texto\n   grande 3:1 (WCAG AA). Si un par no pasa, cámbialo y dilo.\n6. **Tipografía con regla:** fuentes gratis de Google Fonts. Un título combina dos estilos (gruesa +\n   fina, o recta + cursiva); mínimo tres niveles: título, subtítulo y texto.\n7. **Pensado para el celular:** reels y portadas en 9:16 (1080×1920), carruseles y posts en 4:5\n   (1080×1350). En reels deja libre ~14 % arriba, ~35 % abajo y ~6 % a los lados, que ahí van los\n   botones de la app.\n8. **Privacidad:** nada de esta carpeta sale de la computadora de la persona. No subas sus fotos a\n   ningún servicio sin preguntarle.\n9. Guarda cada fase en su archivo apenas la termines, para que pueda retomar otro día. Si al\n   empezar ya existen `01-diagnostico.md`, `propuestas/` o `manual/`, **sigue desde la fase que\n   falta** en vez de empezar de cero.\n\n---\n\n## Fase 1 · Diagnóstico → `01-diagnostico.md`\n\nLee todo y escribe un diagnóstico corto (una página), con sus palabras:\n\n- **Quién es** en 3 líneas y **cómo quiere que la vean** (la distancia entre las dos es lo que la\n  marca tiene que construir).\n- **Su gente:** a quién le habla, qué le duele, qué quiere que sienta y que haga después de verla.\n- **Su personaje:** los 1–2 arquetipos que eligió y qué significan en la práctica (cómo habla,\n  qué muestra, qué no).\n- **Personalidad:** lee los deslizadores (0 = el adjetivo de la izquierda, 100 = el de la derecha;\n  50 = neutral). Nombra solo los que se alejan de 50.\n- **Es / no es:** sus pares, limpios.\n- **Lo que dicen sus imágenes:** qué se repite en lo que subió (colores, tipos de letra, stickers,\n  ritmo, si sale su cara).\n- **Promesa de marca** en una frase («ayudo a ___ a ___ mostrando ___») — 3 opciones para que elija.\n- **3–4 pilares de contenido** (los temas de los que va a hablar siempre), sacados de sus temas.\n- **Contradicciones o huecos:** máximo 3 preguntas. Házselas antes de pasar a la fase 2.\n\nMuéstrale el diagnóstico en el chat en 8–10 líneas y espera su OK o sus correcciones.\n\n## Fase 2 · Las 3 propuestas → `propuestas/index.html`\n\nTres marcas **de verdad distintas**, no la misma con tres colores. Cada una sale de una lectura\ndiferente de su brief (ej. una más fiel a lo que subió, una más audaz, una más sobria) y lleva un\nnombre que se entienda solo («Estudio fresa», «Café en París», «Pink pop»).\n\nUna sola página HTML, sin dependencias raras (Google Fonts sí), que se vea bien en el celular, con\neste orden:\n\n1. **Portada:** su nombre y la idea de su marca en una línea.\n2. **Lo que ya decidiste:** resumen visual del diagnóstico (para quién, personaje, valores, es/no es).\n3. **Por cada propuesta (1, 2 y 3)**, en este orden:\n   - **La idea:** 2 líneas de por qué esta marca le queda, citando su brief.\n   - **Paleta:** 5 colores con nombre propio, HEX y su papel (60 / 30 / 10 / apoyo / tinta), con la\n     prueba de contraste de los pares que se usan para texto.\n   - **Tipografía:** la pareja de fuentes en tamaño real, con un título de ejemplo escrito con su\n     tema («Lo que aprendí esta semana»), subtítulo y texto.\n   - **Stickers y elementos:** 6–8 stickers dibujados en SVG dentro de la página, en el estilo que\n     eligió (borde blanco, papel, doodles, cromados…) y con sus colores. Si subió stickers propios,\n     úsalos al lado (`imagenes/stickers/…`) y di cuáles encajan. Además, deja en\n     `propuestas/prompts-stickers.md` 6 prompts listos para generar stickers ilustrados en una IA\n     de imágenes (ChatGPT, Gemini, Midjourney…), en el estilo y la paleta de cada propuesta.\n   - **En tus reels:** una portada de reel 9:16 y un cuadro de video con subtítulos en el estilo que\n     eligió. Si subió fotos suyas o portadas, úsalas de fondo; si no, un bloque de color con una\n     silueta.\n   - **Carrusel:** 3 láminas 4:5 (portada, una de contenido, cierre con llamado a la acción).\n   - **Post único** 4:5.\n   - **Así se vería tu feed:** cuadrícula de 3×3 mezclando reels, carruseles y posts.\n   - **Cómo suena:** 3 frases de ejemplo con su voz (un gancho, un subtítulo, un cierre).\n4. **Comparación:** las 3 lado a lado (paleta + título + una portada) y la pregunta\n   «¿Cuál eres tú? ¿La 1, la 2 o la 3?».\n\nÁbrela en el navegador y dile en el chat, en 3 líneas, qué tiene de distinto cada una. Pregúntale\ncuál elige, y recuérdale que puede **mezclar** (ej. «la paleta de la 1 con la tipografía de la 2»):\nes lo más común.\n\n## Fase 3 · Elegir y ajustar\n\n- Si mezcla, arma la mezcla y muéstrala en una página corta (`propuestas/eleccion.html`) antes del\n  manual.\n- Máximo **2 rondas de ajustes** (como en una agencia). Si en la segunda ronda sigue dudando,\n  ayúdale con una pregunta: «¿cuál te imaginas en tu feed dentro de 6 meses?».\n\n## Fase 4 · Manual de marca y kit → `manual/` y `kit/`\n\nCon la marca elegida, deja:\n\n**`manual/index.html`** (y `manual/manual-de-marca.pdf` si hay Chrome o Edge: imprímelo en modo\nheadless; si no, dile que lo guarde como PDF desde el navegador con ⌘P / Ctrl+P). Secciones:\n\n1. La promesa, para quién, personaje, valores, es / no es.\n2. **Paleta:** cada color con HEX, RGB y su papel, la regla 60-30-10, combinaciones que sí y que no.\n3. **Tipografía:** fuentes por rol (título, subtítulo, texto, etiquetas), pesos y tamaños para reel\n   y carrusel, link de descarga en Google Fonts.\n4. **Stickers y elementos:** los de la propuesta + cómo usarlos (a los costados, nunca sobre la\n   cara, máximo 2 por cuadro).\n5. **Reels:** portada, subtítulos, zonas seguras, ritmo de edición y música que eligió.\n6. **Carruseles y posts:** estructura de portada → contenido → cierre.\n7. **El feed** de ejemplo.\n8. **La voz:** cómo habla, palabras sí y palabras no, 5 ganchos de ejemplo.\n9. **Sí y no:** 6 ejemplos de lo que va con la marca y lo que no.\n\n**`kit/`**, herramientas listas para editar:\n- `marca.css`: los colores y las fuentes como variables, para usar en cualquier página.\n- `plantillas/portada-reel.html`, `plantillas/carrusel.html`, `plantillas/post.html`: con el texto\n  editable (`contenteditable`) para cambiar el título ahí mismo y sacar captura; o pídele a Claude\n  que las exporte a PNG.\n- `stickers/`: los SVG de la propuesta elegida, cada uno en su archivo.\n- `README.md`: qué hay en el kit y cómo usarlo, en lenguaje simple.\n\n**`plan.md`** — el plan para arrancar:\n- Promesa elegida y pilares de contenido.\n- **10 ideas de videos** sacadas de su historia y sus temas, cada una con gancho (lo que se dice en\n  los primeros 2 segundos), pilar y formato (reel a cámara, pantalla, carrusel).\n- Ritmo realista de publicación (pregúntale cuántas horas a la semana tiene antes de proponerlo).\n- Qué medir: guardados, compartidos y cuánto ven del video, no solo los likes.\n\nAl terminar, abre el manual, resume en 5 líneas lo que quedó y dile dónde está cada cosa.\n\n---\n\nSi la persona escribe `/marca` o «sigue», revisa qué archivos ya existen y continúa desde la fase\nque falta.\n", "EMPIEZA-AQUI.md": "# Empieza aquí\n\n¡Llenaste tu brief! Ahora una IA lo convierte en tu marca, como lo haría una agencia:\n\n1. **Diagnóstico** de quién eres y a quién le hablas.\n2. **3 propuestas de marca**: paleta, tipografía, stickers, cómo se verían tus reels, tus\n   carruseles y tu feed.\n3. **Eliges** una (o mezclas: la paleta de una con la tipografía de otra).\n4. Te deja tu **manual de marca**, plantillas editables y un plan con 10 ideas de videos.\n\n## Opción A · Con Claude Code (la mejor)\n\nClaude Code es Claude trabajando en tu computadora: puede ver tus imágenes, armar las páginas y\nabrírtelas en el navegador.\n\n1. Instálalo: <https://claude.com/claude-code> (hay app de escritorio; también funciona en la\n   terminal). Necesitas una cuenta de Claude de pago (Pro o superior).\n2. **Descomprime este .zip** en una carpeta que encuentres fácil, por ejemplo `Documentos/mi-marca`.\n3. Abre esa carpeta en Claude Code:\n   - App de escritorio: elige la carpeta al abrir un proyecto nuevo.\n   - Terminal: `cd Documentos/mi-marca` y luego `claude`.\n4. Escribe:\n\n   > Lee CLAUDE.md y sé mi agencia de marca personal. Empieza por el diagnóstico.\n\n5. Contesta sus preguntas con calma. Cuando te muestre las 3 propuestas, elige. Si cierras y\n   vuelves otro día, abre la misma carpeta y escribe `/marca`: sigue donde se quedó.\n\n## Opción B · Con cualquier chat de IA (Claude, ChatGPT, Gemini)\n\n1. Abre un chat nuevo (en Claude, mejor dentro de un **Proyecto**).\n2. Sube `resumen.md` y tus imágenes de la carpeta `imagenes/` (las más importantes, si no entran\n   todas).\n3. Copia y pega el texto de `prompt-para-cualquier-ia.md`.\n\nSale bien, pero Claude Code ve todas tus imágenes y te deja los archivos guardados.\n\n---\n\nFormulario de [@melissa0607_](https://instagram.com/melissa0607_). Si te sirvió, cuéntame cuál\nde las 3 elegiste 🤍\n", "prompt-para-cualquier-ia.md": "Copia todo lo que está debajo de la línea y pégalo en el chat, después de subir `resumen.md` y tus imágenes.\n\n---\n\nActúa como una agencia profesional de marca personal. Te subí mi brief (`resumen.md`) y las\nimágenes que me gustan (paletas, tipografías, stickers, referentes y portadas). Míralas todas y lee\nlo que escribí de cada una.\n\nTrabaja por fases y espera mi respuesta al final de cada una:\n\n1. **Diagnóstico** (una página, con mis palabras): quién soy y cómo quiero que me vean, a quién le\n   hablo, mi personaje (arquetipo), los rasgos de personalidad que más se alejan del punto medio,\n   es / no es, lo que se repite en mis imágenes, 3 opciones de promesa de marca y 3–4 pilares de\n   contenido. Si algo se contradice, hazme máximo 3 preguntas antes de seguir.\n\n2. **3 propuestas de marca de verdad distintas**, cada una con nombre propio. Hazlas como una\n   página visual (artifact / HTML) que se vea bien en el celular. Por cada una:\n   - la idea en 2 líneas, citando mi brief;\n   - paleta de 5 colores con HEX y su papel (60 % fondos, 30 % títulos y texto, 10 % acento para\n     la palabra clave), con contraste WCAG AA comprobado;\n   - una pareja de fuentes de Google Fonts (título con dos estilos, recto + cursiva o grueso +\n     fino) con un título de ejemplo sobre mis temas;\n   - 6–8 stickers dibujados en SVG en el estilo que elegí, y 6 prompts para generar stickers\n     ilustrados en una IA de imágenes;\n   - una portada de reel 9:16 con zonas seguras (libre ~14 % arriba y ~35 % abajo) y un cuadro de\n     video con subtítulos;\n   - un carrusel de 3 láminas 4:5, un post único y mi feed en cuadrícula de 3×3;\n   - 3 frases de ejemplo con mi voz (gancho, subtítulo, cierre).\n   Termina con las 3 lado a lado y pregúntame cuál elijo. Recuérdame que puedo mezclarlas.\n\n3. **Ajustes:** máximo 2 rondas.\n\n4. **Manual de marca** con la elegida: promesa, para quién, valores, es / no es, paleta con HEX y\n   reglas de uso, tipografía por rol con tamaños para reel y carrusel, stickers y cómo usarlos,\n   reels (portada, subtítulos, zonas seguras, ritmo, música), carruseles y posts, feed, la voz\n   (palabras sí y no, 5 ganchos) y 6 ejemplos de sí y no. Además: plantillas editables de portada\n   de reel, carrusel y post, y un plan con 10 ideas de videos (gancho de 2 segundos, pilar y\n   formato), un ritmo de publicación realista (pregúntame mis horas libres) y qué medir\n   (guardados, compartidos y retención, no solo likes).\n\nReglas: háblame sin jerga (si usas un término de marketing, explícalo en media frase), no inventes\ndatos sobre mí, y muéstrame todo de forma visual en vez de describirlo.\n", "marca.md": "---\ndescription: Sigue armando tu marca personal desde la fase que falta\n---\nLee `CLAUDE.md` de esta carpeta. Revisa qué archivos ya existen (`01-diagnostico.md`,\n`propuestas/`, `manual/`, `kit/`, `plan.md`) y continúa desde la primera fase que falte. Si no\nhay ninguno, empieza por el diagnóstico. $ARGUMENTS\n"}</script>
+<!-- kit-claude:fin -->
+
+<script>
+const CH=[
+ {id:"c1",n:"01",t:"Tú, la esencia",d:"Lo que hace que nadie más pueda contar tu historia.",q:[
+  {id:"tres_palabras",k:"text",t:"Palabras que te describen hoy",h:"Las primeras que se te ocurran."},
+  {id:"amigas_dicen",k:"area",t:"¿Cómo te describiría tu mejor amigo o amiga ante alguien que no te conoce?"},
+  {id:"adj_quiero",k:"text",t:"¿Qué palabras QUIERES que usen para describirte en un año?",h:"La distancia entre esto y lo de arriba es lo que la marca tiene que construir."},
+  {id:"historia",k:"area",t:"Tu historia en pocas frases",h:"De dónde vienes, qué haces ahora y hacia dónde vas."},
+  {id:"en_3_anos",k:"area",t:"¿Dónde te ves en 1 año y en 3 años?",h:"Lo que quieres que la marca te ayude a lograr."},
+  {id:"por_que",k:"area",t:"¿Por qué quieres crear contenido? ¿Y por qué eso te importa?",h:"Pregúntate «¿por qué?» dos o tres veces hasta llegar a algo que solo tú dirías."},
+  {id:"valores",k:"chips",multi:true,t:"Tus valores (elige hasta 5)",o:["Libertad","Curiosidad","Valentía","Autenticidad","Comunidad","Excelencia","Disciplina","Alegría","Empatía","Independencia","Ambición","Creatividad","Familia","Impacto social","Aprender siempre"]},
+  {id:"temas",k:"area",t:"Temas de los que podrías hablar horas sin cansarte"},
+  {id:"no_hablar",k:"area",t:"Temas de los que NO quieres hablar en redes"}
+ ]},
+ {id:"c2",n:"02",t:"Tu gente",d:"A quién le hablas en cada video o post.",q:[
+  {id:"persona",k:"area",t:"Describe a la persona que más quieres que te vea",h:"Edad, qué estudia o hace, qué le preocupa, qué sueña, dónde pasa el tiempo en internet."},
+  {id:"sentir",k:"chips",multi:true,t:"¿Qué quieres que sienta al terminar de verte?",o:["«Yo también puedo»","Ganas de aprender algo","Inspiración","Que se rio","Que aprendió algo útil","Que quiere ser tu amigo/a","Confianza en ti como profesional","Curiosidad por tu negocio"]},
+  {id:"accion",k:"area",t:"¿Qué quieres que haga después?",h:"Seguirte, guardar, escribirte, comprarte, contratarte…"},
+  {id:"dolor",k:"area",t:"¿Qué problema o duda de esa persona conoces bien porque tú también lo viviste?"}
+ ]},
+ {id:"c3",n:"03",t:"Personalidad",d:"Cómo suena y cómo se siente tu marca.",q:[
+  {id:"sliders",k:"sliders",t:"Mueve cada barra hacia donde está tu marca",o:[["Divertida","Seria"],["Suave","Atrevida"],["Minimalista","Maximalista"],["Clásica","Moderna / tendencia"],["Cercana","Aspiracional"],["Pulida, producida","Espontánea, cruda"],["Técnica","Creativa"],["Calma","Energía"],["Formal","Casual"],["Respetuosa","Irreverente"]]},
+  {id:"arquetipo",k:"cards",multi:true,max:2,t:"¿Qué personaje es tu marca? (elige 1 o 2)",o:[["Explorador/a","Viaja, prueba, busca libertad y caminos nuevos."],["Creador/a","Hace cosas con sus manos y su cabeza; imagina, diseña."],["Sabio/a","Enseña, explica, comparte lo que aprendió."],["Héroe / heroína","Se reta, compite, se supera y lo muestra."],["Rebelde","Rompe reglas, dice lo que otros callan."],["Amigo/a","Cercano, real, «uno más del grupo»."],["Mago/a","Transforma: convierte ideas en realidad."],["Inocente","Optimista, luminoso, ve lo bueno."],["Cuidador/a","Acompaña, ayuda, protege a los demás."],["Bufón","Hace reír, ligero, juguetón."],["Líder","Organiza, decide, marca el rumbo."],["Romántico/a","Estética, belleza, conexión y cariño."]]},
+  {id:"es_no_es",k:"area",t:"Mi marca ES… / Mi marca NO ES…",h:"Ej.: es cálida, no cursi. Es inteligente, no pedante. Escribe 3 o 4 pares."},
+  {id:"palabras_si",k:"text",t:"Palabras o muletillas tuyas que deberían estar siempre"},
+  {id:"palabras_no",k:"text",t:"Palabras o tonos que jamás usarías"}
+ ]},
+ {id:"c4",n:"04",t:"Referentes",d:"Moodboard: lo que te inspira y lo que no quieres parecer.",q:[
+  {id:"admiro",k:"area",t:"3 cuentas o marcas que admiras y qué les copiarías",h:"@cuenta: lo que te gusta (su edición, su tono, sus colores…)."},
+  {id:"no_parecer",k:"area",t:"Cuentas o estilos a los que NO te quieres parecer, y por qué"},
+  {id:"tendencias_no",k:"text",t:"Tendencias visuales que te disgustan"},
+  {id:"img_estilos",k:"upload",cat:"referentes",t:"Sube capturas de reels, posts o cuentas con la vibra que buscas"},
+  {id:"vibra",k:"chips",multi:true,t:"Si tu feed fuera un lugar, sería…",o:["Un café bonito con plantas","Un estudio de diseño","Un cuarto con luces y stickers","Una oficina de startup","Una playa","Una librería","Un festival","Una ciudad europea","Un laboratorio","Un gimnasio","Una cocina"]}
+ ]},
+ {id:"c5",n:"05",t:"Color",d:"Un color principal (~60 %), uno secundario (~30 %) y un acento (~10 %).",note:"La regla 60-30-10: el principal cubre casi todo (fondos), el secundario acompaña y el acento solo marca lo importante (la palabra clave, el número).",q:[
+  {id:"img_paletas",k:"upload",cat:"paletas",t:"Sube las paletas que te gustan",h:"De Pinterest, Coolors, una foto, una cuenta… y escribe qué te gusta de cada una."},
+  {id:"paleta_base",k:"palettes",t:"¿Alguna de estas va contigo? (marca las que te gusten)",o:[
+    ["vino","Vino, chicle y mantequilla",["#6B0038","#F48BEF","#F3EE8C","#FFF6FB","#1E0A14"]],
+    ["fresa","Fresa con crema",["#E8336D","#FFC1DC","#FFF1E6","#8C2F39","#2B1424"]],
+    ["oceano","Océano y arena",["#1F4E79","#5FA8D3","#F4E9D8","#CFA97E","#13212E"]],
+    ["matcha","Matcha y rosa",["#9DBF8E","#FFB3CF","#FFF8EC","#3E5B3A","#2A2A2A"]],
+    ["terracota","Terracota y oliva",["#C0603A","#E9C7A5","#F7F0E6","#6B6B3A","#2E2420"]],
+    ["lila","Lila tech",["#9B6BD3","#FF8AC6","#E9F86A","#F7F2FF","#1F1530"]],
+    ["mono","Blanco y negro con un acento",["#111111","#F5F5F2","#9A9A95","#FF5A36","#FFFFFF"]],
+    ["bosque","Bosque y mostaza",["#24483E","#D9A441","#EFE8D8","#7A8F7B","#151A17"]]
+  ]},
+  {id:"color_principal",k:"swatches",t:"¿Cuál sientes que es TU color?",o:[["#E8336D","Rosa"],["#D7263D","Rojo"],["#F28C28","Naranja"],["#F2C14E","Amarillo"],["#2E8B57","Verde"],["#2F6BD8","Azul"],["#7B4BC4","Morado"],["#5C3D2E","Café"],["#111111","Negro"]]},
+  {id:"colores_amo",k:"text",t:"Colores que amas (aunque no sepas el código)"},
+  {id:"colores_no",k:"text",t:"Colores prohibidos"}
+ ]},
+ {id:"c6",n:"06",t:"Tipografía",d:"Títulos y subtítulos. Un buen título combina mínimo dos fuentes (gruesa + fina, o recta + cursiva).",q:[
+  {id:"fuentes",k:"fonts",t:"Mira cada combinación y vota",o:[
+    ["playfair","Playfair + Poppins",'<div style="font:italic 700 26px/1 \'Playfair Display\';color:#FFD1E3">mi nueva</div><div style="font:900 42px/.9 \'Playfair Display\';letter-spacing:-1px">ETAPA</div><div style="font:600 11px/1.8 Poppins;letter-spacing:.15em">DÍA 1 DE 5</div>'],
+    ["anton","Anton + Pinyon Script",'<div style="font:400 50px/.9 Anton;letter-spacing:.5px">MI MARCA</div><div style="font:400 34px/1 \'Pinyon Script\';color:#FFD1E3;margin-top:-10px">desde cero</div>'],
+    ["fraunces","Fraunces + DM Sans",'<div style="font:800 38px/.95 Fraunces">Lo que</div><div style="font:italic 500 38px/.95 Fraunces;color:#E3F1F2">aprendí</div><div style="font:500 12px/1.8 \'DM Sans\'">esta semana</div>'],
+    ["bricolage","Bricolage + Instrument Serif",'<div style="font:800 40px/.9 \'Bricolage Grotesque\';letter-spacing:-1.5px">3 ERRORES</div><div style="font:italic 400 34px/1 \'Instrument Serif\';color:#FFE9A8">que cometí</div>'],
+    ["fredoka","Fredoka + Pacifico",'<div style="font:700 40px/.95 Fredoka">Un día</div><div style="font:400 28px/1.2 Pacifico;color:#FFD1E3">conmigo</div>'],
+    ["montserrat","Montserrat + Playfair",'<div style="font:800 32px/1 Montserrat;letter-spacing:-.5px">DE CERO A</div><div style="font:italic 700 38px/1 \'Playfair Display\';color:#FFE9A8">mi primer cliente</div>']
+  ]},
+  {id:"img_tipografias",k:"upload",cat:"tipografias",t:"Sube títulos que te encantan (capturas de reels, posts, portadas)"},
+  {id:"subtitulos",k:"cards",multi:false,t:"¿Cómo quieres tus subtítulos?",o:[["Palabra por palabra","Una palabra a la vez, grande."],["Frase corta serif","Chiquitos, elegantes, a la altura del pecho."],["1–3 palabras con clave","La palabra clave más grande y de color."],["Casi sin subtítulos","Solo palabras clave sueltas."]]}
+ ]},
+ {id:"c7",n:"07",t:"Stickers y elementos",d:"Lo que hace que un cuadro se reconozca como tuyo.",q:[
+  {id:"estilo_stk",k:"chips",multi:true,t:"Estilos de stickers que te gustan",o:["Recortes con borde blanco","Cromados / metálicos 3D","Scrapbook y papel","Doodles a mano","Y2K","Cintas washi y notas","Fotos tipo polaroid","Destellos y estrellas","Lazos y moños","Animalitos","Comida","Íconos tech","Ninguno, prefiero limpio"]},
+  {id:"img_stickers",k:"upload",cat:"stickers",t:"Sube hojas de stickers o recortes que te encantan"},
+  {id:"texturas",k:"chips",multi:true,t:"Fondos y texturas",o:["Papel arrugado","Cuaderno cuadriculado","Nota adhesiva","Color plano","Calendario / agenda","Pantalla de laptop","Fotos reales pegadas","Brillos","Degradados"]},
+  {id:"objeto",k:"text",t:"¿Un objeto o utilería que podría ser tuyo en cámara?",h:"Un micrófono de juguete, una taza, un peluche, tu laptop con stickers…"}
+ ]},
+ {id:"c8",n:"08",t:"Video y formato",d:"Portada, ritmo y cierre de cada publicación.",q:[
+  {id:"ritmo",k:"chips",t:"Ritmo de edición",o:["Rapidísimo (cortes cada 1–2 s)","Medio (2–3 s)","Calmado, más conversación"]},
+  {id:"musica",k:"chips",multi:true,t:"Música de fondo",o:["Lo-fi suave","Pop en tendencia","Acústica","Sin música, solo voz","Depende del video"]},
+  {id:"cara",k:"chips",t:"¿Cuánto sale tu cara?",o:["Casi siempre a cámara","Mitad cámara, mitad b-roll","Más b-roll y pantalla","Sin cara"]},
+  {id:"portada",k:"area",t:"¿Cómo imaginas tu portada o miniatura?",h:"Tu cara + título, solo texto, una foto del lugar…"},
+  {id:"series",k:"area",t:"Ideas de series recurrentes",h:"Ej.: «día X de…», «lo que aprendí esta semana», «cómo hago…»."},
+  {id:"img_portadas",k:"upload",cat:"portadas",t:"Sube portadas o feeds que te gustan"},
+  {id:"libre",k:"area",t:"Algo más que quieras contar"}
+ ]}
+];
+const ALLQ=CH.flatMap(c=>c.q);
+const CATS={referentes:"Referentes",paletas:"Paletas",tipografias:"Tipografías",stickers:"Stickers",portadas:"Portadas"};
+
+/* ---------- Guardado: IndexedDB (respuestas + archivos originales) ---------- */
+let S={nombre:"",respuestas:{},imagenes:{},fuentes:{}};
+const BLOB={}, URLS={};
+let ready=false, dirty=false, saveT=null;
+const IDB={db:null,
+ open(){return new Promise((res,rej)=>{const r=indexedDB.open("brief-marca-personal",1);r.onupgradeneeded=()=>{r.result.createObjectStore("estado");r.result.createObjectStore("archivos")};r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("bloqueado"))})},
+ tx(store,mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction(store,mode);const out=fn(t.objectStore(store));t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ get(store,k){return this.tx(store,"readonly",s=>s.get(k))},
+ put(store,k,v){return this.tx(store,"readwrite",s=>{s.put(v,k)})},
+ del(store,k){return this.tx(store,"readwrite",s=>{s.delete(k)})}};
+const $=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==null)e.setAttribute(k,v)}for(const x of c.flat()){if(x==null)continue;e.append(x.nodeType?x:document.createTextNode(x))}return e};
+const status=(s,t)=>{const el=document.getElementById("status");el.dataset.s=s;el.textContent=t};
+const hhmm=()=>new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+
+async function flush(){ if(!ready||!dirty)return; dirty=false; clearTimeout(saveT);
+  try{await IDB.put("estado","brief",{...S,actualizado:new Date().toISOString()});status("ok","Guardado "+hhmm())}
+  catch(e){dirty=true;status("err","No se pudo guardar. No cierres la pestaña y descarga tu .zip.")}}
+function save(){ dirty=true; status("busy","Guardando…"); clearTimeout(saveT); saveT=setTimeout(flush,400); progress() }
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+addEventListener("pagehide",flush);
+addEventListener("beforeunload",e=>{if(dirty){flush();e.preventDefault();e.returnValue=""}});
+const setA=(id,v)=>{S.respuestas[id]=v;save()};
+
+function answered(){let n=0;for(const q of ALLQ){const v=q.k==="upload"?(S.imagenes[q.cat]||[]).length:q.k==="fonts"?Object.values(S.fuentes).filter(Boolean).length:S.respuestas[q.id];if(Array.isArray(v)?v.length:(v&&typeof v==="object")?Object.keys(v).length:v)n++}return n}
+function progress(){const n=answered(),t=ALLQ.length;document.getElementById("bar").style.width=Math.round(100*n/t)+"%";document.getElementById("count").textContent=n+" de "+t+" preguntas con respuesta"}
+
+/* ---------- Controles ---------- */
+function chips(q){const cur=S.respuestas[q.id]??(q.multi?[]:"");
+  return $("div",{class:"chips",role:"group","aria-label":q.t},q.o.map(o=>{const on=q.multi?cur.includes(o):cur===o;
+    return $("button",{type:"button",class:"chip","aria-pressed":String(on),onclick:()=>{let v=S.respuestas[q.id]??(q.multi?[]:"");
+      if(q.multi){v=v.includes(o)?v.filter(x=>x!==o):[...v,o]}else{v=v===o?"":o} setA(q.id,v);rerender(q)}},o)}))}
+function cards(q){const cur=S.respuestas[q.id]??(q.multi?[]:"");
+  return $("div",{class:"cards"},q.o.map(([n,d])=>{const on=q.multi?cur.includes(n):cur===n;
+    return $("button",{type:"button",class:"card","aria-pressed":String(on),onclick:()=>{let v=S.respuestas[q.id]??(q.multi?[]:"");
+      if(q.multi){v=v.includes(n)?v.filter(x=>x!==n):(q.max&&v.length>=q.max?[...v.slice(1),n]:[...v,n])}else{v=v===n?"":n} setA(q.id,v);rerender(q)}},$("b",{},n),$("small",{},d))}))}
+function sliders(q){const cur=S.respuestas[q.id]||{};
+  return $("div",{class:"q",style:"gap:14px"},q.o.map(([a,b],i)=>{const key=a+"|"+b;
+    const inp=$("input",{type:"range",min:"0",max:"100",value:String(cur[key]??50),id:"sl-"+i,"aria-label":a+" o "+b,
+      oninput:e=>{const v={...(S.respuestas[q.id]||{})};v[key]=+e.target.value;setA(q.id,v)}});
+    return $("div",{class:"slider"},$("span",{},a),inp,$("span",{},b))}))}
+function palettes(q){const cur=S.respuestas[q.id]||[];
+  return $("div",{class:"palettes"},q.o.map(([id,n,cols])=>$("button",{type:"button",class:"pal","aria-pressed":String(cur.includes(id)),onclick:()=>{let v=S.respuestas[q.id]||[];v=v.includes(id)?v.filter(x=>x!==id):[...v,id];setA(q.id,v);rerender(q)}},
+    $("div",{class:"bars"},cols.map(c=>$("i",{style:"background:"+c}))),$("div",{class:"n"},$("b",{},n),$("small",{},cols.join(" · "))))))}
+function swatches(q){const cur=S.respuestas[q.id]||"";
+  return $("div",{class:"swatches"},q.o.map(([c,n])=>$("button",{type:"button",class:"sw","aria-pressed":String(cur===c),onclick:()=>{setA(q.id,cur===c?"":c);rerender(q)}},$("i",{style:"background:"+c}),n)))}
+const BGS=["#4A5560","#7A5A4E","#3F5E58"];
+function vote(opts,cur,cb){const w=$("div",{class:"vote"});opts.forEach(o=>{const b=$("button",{type:"button","aria-pressed":String(cur===o),onclick:()=>{const nv=b.getAttribute("aria-pressed")==="true"?"":o;w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));if(nv)b.setAttribute("aria-pressed","true");cb(nv)}},o);w.append(b)});return w}
+function fonts(q){return $("div",{class:"fonts"},q.o.map(([id,n,html],i)=>{const d=$("div",{class:"demo",style:"background:"+BGS[i%3]});d.innerHTML=html;
+  return $("div",{class:"fc"},d,$("div",{class:"meta"},$("b",{},n),vote(["Me encanta","Meh","No"],S.fuentes[id]||"",v=>{S.fuentes[id]=v;save()})))}))}
+
+const urlFor=id=>URLS[id]||(BLOB[id]?(URLS[id]=URL.createObjectURL(BLOB[id])):"");
+function upload(q){const box=$("div",{class:"q"});const gal=$("div",{class:"gal"});
+  const paint=()=>{gal.replaceChildren(...(S.imagenes[q.cat]||[]).map(it=>{
+    const card=$("div",{class:"gi"},$("img",{src:urlFor(it.id),alt:it.nota||it.nombre||"imagen subida"}));
+    const row=$("div",{class:"row"},$("input",{type:"text",id:"n-"+it.id,placeholder:"¿Qué te gusta de esta?",value:it.nota||"",oninput:e=>{it.nota=e.target.value;save()}}),
+      $("button",{type:"button",title:"Quitar","aria-label":"Quitar imagen",onclick:()=>{conf.hidden=!conf.hidden}},"×"));
+    const conf=$("div",{class:"confirm",hidden:""},"¿Quitar esta imagen?",$("button",{type:"button",onclick:async()=>{S.imagenes[q.cat]=S.imagenes[q.cat].filter(x=>x.id!==it.id);save();paint();try{await IDB.del("archivos",it.id)}catch(e){}}},"Sí, quitar"),$("button",{type:"button",onclick:()=>{conf.hidden=true}},"No"));
+    card.append(row,conf);return card}));progress()};
+  const file=$("input",{type:"file",accept:"image/*",multiple:"",hidden:"",id:"f-"+q.cat,onchange:e=>{send([...e.target.files]);e.target.value=""}});
+  async function send(files){for(const f of files){if(!f.type.startsWith("image/"))continue;
+      const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      status("busy","Guardando "+f.name+"…");
+      try{if(ready)await IDB.put("archivos",id,f);BLOB[id]=f;(S.imagenes[q.cat]=S.imagenes[q.cat]||[]).push({id,nombre:f.name||"imagen",tipo:f.type,nota:""});paint();save()}
+      catch(e){status("err","No se pudo guardar "+(f.name||"la imagen")+". Prueba con una más liviana.")}}}
+  const drop=$("div",{class:"drop",tabindex:"0",ondragover:e=>{e.preventDefault();drop.classList.add("over")},ondragleave:()=>drop.classList.remove("over"),ondrop:e=>{e.preventDefault();drop.classList.remove("over");send([...e.dataTransfer.files])}},
+    $("button",{type:"button",class:"btn",onclick:()=>file.click()},"Elegir imágenes"),$("small",{},"o arrástralas aquí · o haz clic en este recuadro y pega (Ctrl/⌘ V)"),file);
+  drop.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith("image/"));if(fs.length){e.preventDefault();send(fs)}});
+  box.append(drop,gal);paint();return box}
+
+const nodes={};
+function field(q){let body;
+  if(q.k==="text")body=$("input",{type:"text",id:"q-"+q.id,value:S.respuestas[q.id]||"",oninput:e=>setA(q.id,e.target.value)});
+  else if(q.k==="area")body=$("textarea",{id:"q-"+q.id,oninput:e=>setA(q.id,e.target.value)},S.respuestas[q.id]||"");
+  else body={chips,cards,sliders,palettes,swatches,fonts,upload}[q.k](q);
+  const lab=(q.k==="text"||q.k==="area")?$("label",{class:"t",for:"q-"+q.id},q.t):$("div",{class:"t"},q.t);
+  const w=$("div",{class:"q"},lab,q.h?$("div",{class:"h"},q.h):null,body);nodes[q.id]={w,q};return w}
+function rerender(q){const n=nodes[q.id];n.w.replaceWith(field(q));progress()}
+function render(){document.getElementById("q-nombre").value=S.nombre||"";
+  document.getElementById("app").replaceChildren(...CH.map(c=>$("section",{class:"ch",id:c.id},
+  $("div",{class:"ch-head"},$("span",{class:"ch-num"},c.n),$("h2",{},c.t),$("p",{},c.d)),
+  c.note?$("p",{class:"note"},c.note):null,c.q.map(field))));progress()}
+document.getElementById("q-nombre").addEventListener("input",e=>{S.nombre=e.target.value;save()});
+
+/* ---------- Resumen y .zip ---------- */
+const slug=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"brief";
+const extOf=it=>{const m=(it.nombre||"").match(/\.([a-z0-9]{2,5})$/i);if(m)return m[1].toLowerCase();const t=(it.tipo||"").split("/")[1]||"png";return t==="jpeg"?"jpg":t.replace("svg+xml","svg")};
+function fileName(cat,i,it){return `imagenes/${cat}/${String(i+1).padStart(2,"0")}-${slug((it.nombre||"").replace(/\.[^.]+$/,""))}.${extOf(it)}`}
+function summary(){const L=[];const R=S.respuestas;
+  L.push(`# Brief de marca personal — ${S.nombre||"sin nombre"}`,``,`Descargado el ${new Date().toLocaleString("es")}. ${answered()} de ${ALLQ.length} preguntas con respuesta.`,``);
+  for(const c of CH){L.push(`## ${c.n} · ${c.t}`,``);
+    for(const q of c.q){
+      if(q.k==="upload"){const l=S.imagenes[q.cat]||[];L.push(`**${q.t}**`,``);if(!l.length)L.push(`_(sin imágenes)_`);else l.forEach((it,i)=>L.push(`- \`${fileName(q.cat,i,it)}\`${it.nota?` — ${it.nota}`:""}`));L.push(``);continue}
+      if(q.k==="fonts"){L.push(`**${q.t}**`,``);q.o.forEach(([id,n])=>L.push(`- ${n}: ${S.fuentes[id]||"—"}`));L.push(``);continue}
+      if(q.k==="sliders"){const v=R[q.id]||{};L.push(`**${q.t}** (0 = izquierda, 100 = derecha)`,``,`| Eje | Valor |`,`|---|---|`);q.o.forEach(([a,b])=>{const k=a+"|"+b;L.push(`| ${a} ↔ ${b} | ${v[k]??"—"} |`)});L.push(``);continue}
+      let v=R[q.id];
+      if(q.k==="palettes")v=(v||[]).map(id=>{const p=q.o.find(x=>x[0]===id);return p?`${p[1]} (${p[2].join(", ")})`:id});
+      if(q.k==="swatches"&&v){const p=q.o.find(x=>x[0]===v);v=p?`${p[1]} ${p[0]}`:v}
+      const txt=Array.isArray(v)?(v.length?v.map(x=>`- ${x}`).join("\n"):""):(v||"");
+      L.push(`**${q.t}**`,``,txt.trim()?txt.trim():`_(sin respuesta)_`,``)}}
+  return L.join("\n")}
+document.getElementById("zip").addEventListener("click",async()=>{
+  const msg=document.getElementById("zipmsg");
+  if(!window.JSZip){msg.textContent="No cargó el componente para crear el .zip. Revisa tu conexión y recarga la página: tu avance sigue guardado.";return}
+  await flush(); msg.textContent="Armando tu .zip…";
+  try{const z=new JSZip();const meta={...S,version:1,imagenes:{}};
+    for(const[cat,l]of Object.entries(S.imagenes)){meta.imagenes[cat]=[];
+      l.forEach((it,i)=>{const p=fileName(cat,i,it);const b=BLOB[it.id];if(b)z.file(p,b);meta.imagenes[cat].push({...it,archivo:p})})}
+    z.file("resumen.md",summary());const K=JSON.parse(document.getElementById("kit-claude").textContent);z.file("CLAUDE.md",K["CLAUDE.md"]);z.file("EMPIEZA-AQUI.md",K["EMPIEZA-AQUI.md"]);z.file("prompt-para-cualquier-ia.md",K["prompt-para-cualquier-ia.md"]);z.file(".claude/commands/marca.md",K["marca.md"]);z.file("respuestas.json",JSON.stringify(meta,null,1));
+    const blob=await z.generateAsync({type:"blob"});const url=URL.createObjectURL(blob);
+    const a=$("a",{href:url,download:`brief-marca-${slug(S.nombre)}.zip`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);
+    msg.textContent="Listo: revisa tu carpeta de descargas. Tu avance sigue guardado aquí."}
+  catch(e){msg.textContent="No se pudo armar el .zip ("+(e.message||"error")+"). Tu avance sigue guardado; inténtalo otra vez."}});
+
+/* Continuar desde un .zip: solo agrega lo que falta, nunca borra lo que ya hay. */
+document.getElementById("imp").addEventListener("click",()=>document.getElementById("impf").click());
+document.getElementById("impf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  const msg=document.getElementById("zipmsg");
+  if(!window.JSZip){msg.textContent="No cargó el componente para leer el .zip. Revisa tu conexión y recarga.";return}
+  try{const z=await JSZip.loadAsync(f);const j=JSON.parse(await z.file("respuestas.json").async("string"));
+    if(!S.nombre&&j.nombre)S.nombre=j.nombre;
+    for(const[k,v]of Object.entries(j.respuestas||{}))if(S.respuestas[k]==null||S.respuestas[k]===""||(Array.isArray(S.respuestas[k])&&!S.respuestas[k].length))S.respuestas[k]=v;
+    for(const[k,v]of Object.entries(j.fuentes||{}))if(!S.fuentes[k])S.fuentes[k]=v;
+    let n=0;for(const[cat,l]of Object.entries(j.imagenes||{})){S.imagenes[cat]=S.imagenes[cat]||[];
+      for(const it of l){if(S.imagenes[cat].some(x=>x.id===it.id))continue;const zf=it.archivo&&z.file(it.archivo);if(!zf)continue;
+        const b=new File([await zf.async("blob")],it.nombre||"imagen",{type:it.tipo||"image/png"});if(ready)await IDB.put("archivos",it.id,b);BLOB[it.id]=b;
+        S.imagenes[cat].push({id:it.id,nombre:it.nombre,tipo:it.tipo,nota:it.nota||""});n++}}
+    dirty=true;await flush();render();msg.textContent=`Listo: recuperé tus respuestas y ${n} ${n===1?"imagen":"imágenes"}. Lo que ya tenías aquí no se tocó.`}
+  catch(err){msg.textContent="Ese archivo no parece un .zip de este brief. No cambié nada."}});
+
+/* ---------- Arranque ---------- */
+render(); status("idle","Cargando…");
+(async()=>{
+  try{await IDB.open();
+    const d=await IDB.get("estado","brief");
+    if(d){S={nombre:d.nombre||"",respuestas:d.respuestas||{},imagenes:d.imagenes||{},fuentes:d.fuentes||{}};
+      for(const l of Object.values(S.imagenes))for(const it of l){try{const b=await IDB.get("archivos",it.id);if(b)BLOB[it.id]=b}catch(e){}}}
+    ready=true;render();status("ok",d?"Avance recuperado":"Listo para empezar");
+    try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
+  }catch(e){status("err","Este navegador no deja guardar (¿modo incógnito?). Contesta y descarga tu .zip al final.");
+    const s=document.getElementById("safe");s.querySelector("b").textContent="Este navegador no está guardando tu avance.";s.querySelector("span").textContent="Puede ser una ventana privada o incógnito. Ábrelo en una ventana normal, o contesta de corrido y descarga tu .zip al terminar.";}
+})();
+</script>
+</body>
+</html>
