@@ -36,7 +36,7 @@ function VisorReel({ reel, onCerrar }: { reel: Reel; onCerrar: () => void }) {
           <a
             href={`https://www.instagram.com/reel/${reel.codigo}/`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             className="text-sm font-bold underline underline-offset-4"
           >
             {t.ultimo.abrir}
@@ -128,7 +128,7 @@ function Ultimo() {
     <section id="contenido" className="envoltura flex scroll-mt-24 flex-col gap-8 pb-16 pt-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Titulo partes={t.ultimo.titulo} className="text-[clamp(44px,5.5vw,72px)]" />
-        <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="font-bold underline underline-offset-4 hover:text-fresa">
+        <a href={LINKS.instagram} target="_blank" rel="noopener" className="font-bold underline underline-offset-4 hover:text-fresa">
           {t.ultimo.todo}
         </a>
       </div>
@@ -162,7 +162,7 @@ function YouTube() {
   return (
     <section className="envoltura pb-24 pt-6">
       <div className="flex flex-wrap items-center gap-10 bg-white p-[clamp(20px,4vw,48px)]">
-        <a href={LINKS.video} target="_blank" rel="noreferrer" className="group relative block min-w-0 flex-[2_1_460px]">
+        <a href={LINKS.video} target="_blank" rel="noopener" className="group relative block min-w-0 flex-[2_1_460px]">
           <img src="/img/web/yt-automatice.jpg" alt={y.alt} loading="lazy" className="block aspect-video w-full object-cover" />
           <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-fresa transition-transform group-hover:scale-110">
@@ -250,7 +250,7 @@ function Caminos() {
               <p className="leading-relaxed">{c.texto}</p>
               <a
                 href={c.href}
-                {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
                 className="mt-auto font-bold underline underline-offset-4 hover:text-fresa"
               >
                 {c.boton} →

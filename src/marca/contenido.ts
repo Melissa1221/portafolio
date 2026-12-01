@@ -3,12 +3,18 @@
  * Las rutas de imágenes apuntan a public/img.
  */
 
+// Links a Cofoundy con UTM: en Google Analytics de cofoundy.dev las visitas salen como
+// fuente «melissaiman.com», campaña «web-melissa», y utm_content dice en qué parte se hizo clic.
+export function haciaCofoundy(donde: string) {
+  return `https://cofoundy.dev/?utm_source=melissaiman.com&utm_medium=referral&utm_campaign=web-melissa&utm_content=${donde}`
+}
+
 export const LINKS = {
   instagram: 'https://www.instagram.com/melissa0607_/',
   tiktok: 'https://www.tiktok.com/@melissaimannorieg',
   youtube: 'https://www.youtube.com/@Melissa-iman',
   linkedin: 'https://linkedin.com/in/melissa-iman',
-  cofoundy: 'https://cofoundy.dev',
+  cofoundy: haciaCofoundy('pie'),
   video: 'https://www.youtube.com/watch?v=9Kx-WZXFvAI',
   email: 'melissa@cofoundy.dev',
   portafolio: '/portafolio/',
@@ -83,7 +89,7 @@ const ES = {
   caminos: {
     titulo: ['Cómo puedo', 'ayudarte'],
     items: [
-      { para: 'Para empresas', recta: 'Software', cursiva: 'con IA', texto: 'En Cofoundy encontramos los procesos manuales que te quitan horas y los automatizamos, de la idea a producción.', boton: 'Conoce Cofoundy', href: LINKS.cofoundy },
+      { para: 'Para empresas', recta: 'Software', cursiva: 'con IA', texto: 'En Cofoundy encontramos los procesos manuales que te quitan horas y los automatizamos, de la idea a producción.', boton: 'Conoce Cofoundy', href: haciaCofoundy('ayudarte') },
       { para: 'Para marcas', recta: 'Colaboremos', cursiva: 'juntas', texto: 'Reels, TikToks y videos para marcas que quieran llegar a gente joven que estudia, emprende y está aprendiendo.', boton: 'Ver el media kit', href: LINKS.marcas },
       { para: 'Universidades y comunidades', recta: 'Charlas', cursiva: 'y talleres', texto: 'Hackathons, pasar de lo técnico a fundar una empresa y aprender marketing desde cero.', boton: 'Escríbeme', href: `mailto:${LINKS.email}?subject=Charla` },
     ],
@@ -187,7 +193,7 @@ const EN: Contenido = {
   caminos: {
     titulo: ['How I can', 'help'],
     items: [
-      { para: 'For companies', recta: 'Software', cursiva: 'with AI', texto: 'At Cofoundy we find the manual processes that eat your hours and automate them, from idea to production.', boton: 'Meet Cofoundy', href: LINKS.cofoundy },
+      { para: 'For companies', recta: 'Software', cursiva: 'with AI', texto: 'At Cofoundy we find the manual processes that eat your hours and automate them, from idea to production.', boton: 'Meet Cofoundy', href: haciaCofoundy('ayudarte') },
       { para: 'For brands', recta: 'Let’s', cursiva: 'collaborate', texto: 'Reels, TikToks and videos for brands that want to reach young people who study, build and keep learning.', boton: 'See the media kit', href: LINKS.marcas },
       { para: 'Universities and communities', recta: 'Talks', cursiva: 'and workshops', texto: 'Hackathons, going from tech to founding a company, and learning marketing from scratch.', boton: 'Write to me', href: `mailto:${LINKS.email}?subject=Talk` },
     ],

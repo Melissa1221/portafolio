@@ -42,7 +42,7 @@ export function Boton({
   return (
     <a
       href={href}
-      {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}
+      {...(externo ? { target: '_blank', rel: 'noopener' } : {})}
       className={`inline-flex min-h-[50px] items-center justify-center border-2 px-6 font-bold transition-colors ${estilos} ${className}`}
     >
       {children}
@@ -134,7 +134,7 @@ export function Redes({ className = '' }: { className?: string }) {
           key={r.id}
           href={r.href}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener"
           aria-label={r.nombre}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-vino text-vino transition-colors hover:bg-vino hover:text-crema"
         >
@@ -272,7 +272,7 @@ export function Pie() {
         <div className="flex flex-col gap-2">
           <b>{t.ui.redes}</b>
           {REDES.map((r) => (
-            <a key={r.id} href={r.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-fresa">
+            <a key={r.id} href={r.href} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-fresa">
               {r.nombre}
             </a>
           ))}
