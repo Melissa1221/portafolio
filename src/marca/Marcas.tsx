@@ -96,7 +96,7 @@ export function Marcas() {
             </Boton>
           </div>
           <div className="flex min-w-0 flex-[1_1_360px] justify-center">
-            <Polaroid src="/img/web/ig-marca1.jpg" alt={m.alt} pie={m.pie} giro={-2.5} className="w-[min(360px,86%)]" imgClass="aspect-[4/5] object-[center_72%]" />
+            <Polaroid src="/img/web/ig-marca1.jpg" alt={m.alt} pie={m.pie} giro={-2.5} className="w-[min(360px,86%)]" imgClass="aspect-[4/5] object-top" />
           </div>
         </section>
 

@@ -110,8 +110,8 @@ const ES = {
     hice: { titulo: ['Lo que ya', 'hice'] },
     casos: [
       { img: REELS.caminata.img, pos: 'center 30%', alt: 'Portada de Caminé 5K por ellas', t: 'Caminata CARE', d: 'Caminé 5 km por la causa de CARE y lo conté como historia.', r: 'Mi primer reel publicado' },
-      { img: REELS.lisa.img, pos: 'center 20%', alt: 'Melissa hablando a cámara', t: 'De tech a creativa', d: 'Lo que la historia de Lisa me enseñó sobre cambiar de rumbo.', r: '1.712 vistas · 22 guardados' },
-      { img: REELS.marca2.img, pos: 'center 72%', alt: 'Portada de Creando mi marca parte 2', t: 'Creando mi marca', d: 'Serie en dos partes: el formulario y las tres propuestas.', r: 'La gente comenta para votar' },
+      { img: REELS.lisa.img, pos: 'top', alt: 'Melissa hablando a cámara', t: 'De tech a creativa', d: 'Lo que la historia de Lisa me enseñó sobre cambiar de rumbo.', r: '1.712 vistas · 22 guardados' },
+      { img: REELS.marca2.img, pos: 'top', alt: 'Portada de Creando mi marca parte 2', t: 'Creando mi marca', d: 'Serie en dos partes: el formulario y las tres propuestas.', r: 'La gente comenta para votar' },
     ],
     form: {
       titulo: ['Proponme', 'algo'], texto: 'Cuéntame qué tienes en mente. Te respondo en dos días hábiles con ideas y mis tarifas.',
@@ -209,8 +209,8 @@ const EN: Contenido = {
     hice: { titulo: ['What I have', 'done'] },
     casos: [
       { img: REELS.caminata.img, pos: 'center 30%', alt: 'Cover of I walked 5K for them', t: 'CARE walk', d: 'I walked 5 km for CARE’s cause and told it as a story.', r: 'My first published reel' },
-      { img: REELS.lisa.img, pos: 'center 20%', alt: 'Melissa talking to camera', t: 'From tech to creative', d: 'What Lisa’s story taught me about changing direction.', r: '1,712 views · 22 saves' },
-      { img: REELS.marca2.img, pos: 'center 72%', alt: 'Cover of Building my brand part 2', t: 'Building my brand', d: 'A two-part series: the form and the three proposals.', r: 'People comment to vote' },
+      { img: REELS.lisa.img, pos: 'top', alt: 'Melissa talking to camera', t: 'From tech to creative', d: 'What Lisa’s story taught me about changing direction.', r: '1,712 views · 22 saves' },
+      { img: REELS.marca2.img, pos: 'top', alt: 'Cover of Building my brand part 2', t: 'Building my brand', d: 'A two-part series: the form and the three proposals.', r: 'People comment to vote' },
     ],
     form: {
       titulo: ['Pitch me', 'an idea'], texto: 'Tell me what you have in mind. I reply within two business days with ideas and my rates.',
