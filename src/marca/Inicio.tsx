@@ -73,7 +73,6 @@ function Hero() {
   return (
     <section className="envoltura flex flex-wrap items-center gap-14 py-16 md:py-20">
       <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-        <p className="text-[15px] font-semibold">{h.roles}</p>
         <Titulo como="h1" partes={['Melissa', 'Iman']} className="text-[clamp(64px,9vw,136px)]" />
         <p className="max-w-[580px] font-guion text-[clamp(26px,2.6vw,36px)] leading-[1.15]">
           {h.promesa[0]}

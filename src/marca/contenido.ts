@@ -41,7 +41,6 @@ const ES = {
     explora: 'Explora', trabaja: 'Trabaja conmigo', lima: 'Lima, Perú', inicio: 'Volver al inicio',
   },
   hero: {
-    roles: 'Ciencia de la Computación en la UNI · Cofundadora de Cofoundy · Lima',
     promesa: ['Vengo de la computación y estoy aprendiendo marketing y ventas ', 'en público', '.'],
     texto: 'Te cuento lo que pruebo cada semana: lo que funciona, lo que no, y lo que me pasa entre la universidad, las hackathons y la empresa que fundamos.',
     cta1: 'Sígueme el proceso', cta2: 'Trabajemos juntos',
@@ -140,7 +139,6 @@ const EN: Contenido = {
     explora: 'Explore', trabaja: 'Work with me', lima: 'Lima, Peru', inicio: 'Back to home',
   },
   hero: {
-    roles: 'Computer Science at UNI · Co-founder of Cofoundy · Lima',
     promesa: ['I come from computer science and I am learning marketing and sales ', 'in public', '.'],
     texto: 'Every week I share what I try: what works, what does not, and what happens between university, hackathons and the company we founded.',
     cta1: 'Follow the journey', cta2: 'Work with me',
