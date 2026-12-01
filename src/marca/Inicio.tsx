@@ -104,16 +104,17 @@ function Hero() {
   )
 }
 
-function Lugares() {
+function Cifras() {
   const { t } = useIdioma()
   return (
     <section className="bg-vino text-crema">
-      <div className="envoltura flex flex-wrap items-center gap-x-10 gap-y-3 py-7">
-        <span className="font-guion text-2xl italic">{t.lugares.titulo}</span>
-        {t.lugares.items.map((l) => (
-          <span key={l} className="whitespace-nowrap font-bold">
-            {l}
-          </span>
+      <div className="envoltura grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-4">
+        {t.cifras.map((c) => (
+          <div key={c.que} className="flex flex-col gap-2 border-l-2 border-[#FF9CC0] pl-5">
+            <span className="text-[clamp(52px,6vw,84px)] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{c.n}</span>
+            <span className="font-guion text-[clamp(22px,2vw,28px)] italic leading-tight text-[#FF9CC0]">{c.que}</span>
+            <span className="text-[15px] text-crema/80">{c.detalle}</span>
+          </div>
         ))}
       </div>
     </section>
@@ -301,7 +302,7 @@ export function Inicio() {
       <Cabecera />
       <main>
         <Hero />
-        <Lugares />
+        <Cifras />
         <Ultimo />
         <YouTube />
         <Historia />

@@ -46,7 +46,12 @@ const ES = {
     cta1: 'Sígueme el proceso', cta2: 'Trabajemos juntos',
     alt: 'Melissa Iman sonriendo, con lentes y saco gris', pie: 'Lima, 2026',
   },
-  lugares: { titulo: 'Donde he estado', items: ['UNI · Ciencia de la Computación', 'University of Alberta', 'Hult Prize · finalista nacional', 'Platanus Hack · Chile', 'Hackathon SUNASS 2026'] },
+  cifras: [
+    { n: '4', que: 'países donde competí o investigué', detalle: 'Perú, Chile, Suiza y Canadá' },
+    { n: '1', que: 'empresa fundada', detalle: 'Cofoundy, software e IA' },
+    { n: '+10', que: 'devs que lideré', detalle: 'en el área web de Acecom' },
+    { n: '6.322', que: 'vistas en mi primera semana', detalle: 'creando contenido, en IG y TikTok' },
+  ],
   ultimo: {
     titulo: ['Lo', 'último'], todo: 'Ver todo en Instagram', ver: 'Ver reel', abrir: 'Abrir en Instagram', cerrar: 'Cerrar',
     reels: [
@@ -144,7 +149,12 @@ const EN: Contenido = {
     cta1: 'Follow the journey', cta2: 'Work with me',
     alt: 'Melissa Iman smiling, wearing glasses and a grey blazer', pie: 'Lima, 2026',
   },
-  lugares: { titulo: 'Where I have been', items: ['UNI · Computer Science', 'University of Alberta', 'Hult Prize · national finalist', 'Platanus Hack · Chile', 'SUNASS Hackathon 2026'] },
+  cifras: [
+    { n: '4', que: 'countries where I competed or did research', detalle: 'Peru, Chile, Switzerland and Canada' },
+    { n: '1', que: 'company founded', detalle: 'Cofoundy, software and AI' },
+    { n: '10+', que: 'developers I led', detalle: 'in Acecom’s web team' },
+    { n: '6,322', que: 'views in my first week', detalle: 'making content, on IG and TikTok' },
+  ],
   ultimo: {
     titulo: ['Latest', 'reels'], todo: 'See everything on Instagram', ver: 'Watch reel', abrir: 'Open on Instagram', cerrar: 'Close',
     reels: [
