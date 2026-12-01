@@ -8,12 +8,13 @@ export const NAV = [
   { label: 'Trabajo', href: '#trabajo' },
   { label: 'Camino', href: '#camino' },
   { label: 'Contacto', href: '#contacto' },
+  { label: 'Recursos', href: '/recursos/' },
 ]
 
 export const SOCIAL = [
   { label: 'GitHub', href: 'https://github.com/Melissa1221' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/melissa-iman' },
-  { label: 'Instagram', href: '#' },
+  { label: 'Instagram', href: 'https://instagram.com/melissa0607_' },
 ]
 
 export const HERO = {
@@ -185,6 +186,7 @@ export const EN = {
     { label: 'Work', href: '#trabajo' },
     { label: 'Path', href: '#camino' },
     { label: 'Contact', href: '#contacto' },
+    { label: 'Resources', href: '/recursos/' },
   ],
   SOCIAL,
   HERO: {
