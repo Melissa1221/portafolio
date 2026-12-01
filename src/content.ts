@@ -4,6 +4,7 @@
  */
 
 export const NAV = [
+  { label: 'Inicio', href: '/' },
   { label: 'Sobre mí', href: '#sobre' },
   { label: 'Trabajo', href: '#trabajo' },
   { label: 'Camino', href: '#camino' },
@@ -182,6 +183,7 @@ export const ES = { NAV, SOCIAL, HERO, SOBRE, TRABAJO, CAMINO, CONTACTO, ui: { i
 
 export const EN = {
   NAV: [
+    { label: 'Home', href: '/' },
     { label: 'About', href: '#sobre' },
     { label: 'Work', href: '#trabajo' },
     { label: 'Path', href: '#camino' },
