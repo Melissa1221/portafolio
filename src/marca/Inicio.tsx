@@ -208,7 +208,7 @@ function Historia() {
                   pie={c.pie}
                   giro={GIROS[i % GIROS.length]}
                   className="w-[min(360px,88%)]"
-                  imgClass="aspect-[4/5]"
+                  imgClass={`aspect-[4/5] ${c.pos}`}
                 />
                 {i === 0 && <img src="/img/web/cerezas-disco.png" alt="" aria-hidden="true" className="absolute -bottom-4 right-[6%] w-[90px] rotate-12" />}
                 {i === 3 && <img src="/img/web/estrella-metalica.png" alt="" aria-hidden="true" className="absolute -top-6 left-[8%] w-[80px] -rotate-12" />}
