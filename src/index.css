@@ -230,3 +230,8 @@ body:has(.marca) {
   color: #6c0820;
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
 }
+
+/* Pop-up de Buildmas */
+@keyframes buildmas-velo { from { opacity: 0 } }
+@keyframes buildmas-sube { from { opacity: 0; transform: translateY(50px) scale(.9) rotate(-2deg) } }
+@keyframes buildmas-luces { 0%, 100% { filter: none } 50% { filter: drop-shadow(0 0 10px rgba(232, 51, 109, .55)) saturate(1.25) } }

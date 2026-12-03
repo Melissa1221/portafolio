@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Boton, Cabecera, Pie, Polaroid, Redes, Titulo } from './base'
 import { LINKS } from './contenido'
 import { useIdioma } from './idioma'
+import { PopupBuildmas } from './PopupBuildmas'
 
 type Reel = { img: string; codigo: string; fecha: string; titulo: string; alt: string }
 
@@ -310,6 +311,7 @@ export function Inicio() {
         <Regalo />
       </main>
       <Pie />
+      <PopupBuildmas />
     </div>
   )
 }
