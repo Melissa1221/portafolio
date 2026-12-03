@@ -8,7 +8,7 @@ const TT = 'https://www.tiktok.com/@melissaimannorieg';
 const DIAS = {
   1: { titulo: '¿Qué es un *vlogmas*?', tipo: 'Lección', video: 'assets/dia-01.mp4', poster: 'assets/dia-01.jpg',
        redes: { Instagram: IG, TikTok: TT }, recursos: [] },
-  2: { titulo: 'Cómo hice este *calendario* de adviento', tipo: 'Construyo',
+  2: { titulo: 'Cómo hice este *calendario* de adviento', tipo: 'Construyo', video: 'assets/dia-02.mp4', poster: 'assets/dia-02.jpg',
        redes: { Instagram: IG, TikTok: TT }, recursos: [],
        galeria: [
          { img: 'assets/dia-02/ref-casita.webp', pie: 'La referencia: una casita con casillas de distintos tamaños (Pinterest)' },
