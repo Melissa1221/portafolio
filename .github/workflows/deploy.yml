@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Cada 6 h, para que «Lo último» traiga los reels nuevos de Instagram.
+  schedule:
+    - cron: '17 */6 * * *'
 
 permissions:
   contents: read
@@ -26,6 +29,11 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Últimos reels de Instagram
+        run: node scripts/ig-ultimo.mjs
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
 
       - run: npm run build
 
