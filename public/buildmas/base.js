@@ -22,6 +22,21 @@ const DIAS = {
          { titulo: 'Los stickers (Gemini 3 Pro Image, con la imagen de estilo como referencia)', texto: "Use the exact art style of the reference image: hand-drawn children's book illustration in wax crayon and colored pencil, visible crayon texture, slightly wobbly outlines, warm, cute, simple. Color palette limited to: deep wine red (#6C0820), strawberry pink (#E8336D), soft misty pink (#F2DCDB), cream (#F5E6D1), sage green (#AABAAE), plus warm gingerbread brown and a touch of gold. A sticker sheet: 9 separate small Christmas objects arranged in a neat 3x3 grid with lots of empty pure white space between them, none touching: a candy cane, a gingerbread house, a gingerbread man, a mug of hot cocoa, a cupcake, a sprig of red berries, a golden star, a satin bow, a small pine tree. Plain pure white background. No text, no watermark." },
          { titulo: 'El perrito con las luces', texto: "Use the exact art style of the reference image: hand-drawn children's book illustration in wax crayon and colored pencil, visible crayon texture, slightly wobbly outlines, warm, cute, simple. Draw only this, isolated on a plain pure white background: a small brown dachshund puppy in a red and cream knitted Christmas sweater and red santa hat, standing on its hind legs at the far left, happily holding the end of a long string of Christmas fairy lights (red, pink, gold bulbs) that stretches horizontally across the whole image. Wide composition. No text, no watermark." },
        ] },
+  3: { titulo: 'Mi plataforma de *marketing*', tipo: 'Construyo', video: 'assets/dia-03.mp4', poster: 'assets/dia-03.jpg',
+       redes: { Instagram: 'https://www.instagram.com/reel/Dgf-BvFgL2K/', TikTok: TT },
+       recursos: [
+         { nombre: 'Hearth, la referencia (Rah Man y su equipo)', tipo: 'Behance', url: 'https://www.behance.net/gallery/256342845/AI-Powered-Life-Management-SaaS-UX-UI-Dashboard' },
+       ],
+       galeria: [
+         { img: 'assets/dia-03/version-1.webp', pie: 'La primera versión, solo con mis ideas: un diseño genérico' },
+         { img: 'assets/dia-03/boceto.webp', pie: 'Mi boceto en la tablet: de baja fidelidad, pero con mi estructura' },
+         { img: 'assets/dia-03/comparacion.webp', pie: 'Qué tomé de la referencia (el estilo) y qué es mío (la estructura y los colores)' },
+         { img: 'assets/dia-03/resultado.webp', pie: 'El resultado, con mi paleta y un fondo propio (los datos de la empresa van con blur)' },
+       ],
+       prompts: [
+         { titulo: 'El primer pedido (solo con mis ideas)', texto: 'Hazme mi plataforma de gestión para marketing. Que tenga un sidebar con opciones: proyectos, metas y métricas. Y que cuando entre, pueda ver mis prioridades.' },
+         { titulo: 'El segundo pedido (boceto + referencia)', texto: 'Te paso mi boceto y una referencia de Behance. Quiero ese estilo clean y tranquilo, sin tanto color, pero respeta mi dibujo: la estructura es la mía. No la copies igual a la referencia.' },
+       ] },
 };
 
 // Sticker de cada casilla (dibujos en crayón con la paleta de la marca).
@@ -79,6 +94,7 @@ function abrirCarta(n) {
     <button class="cerrar" aria-label="Cerrar">×</button>
     <div class="video">${video}</div>
     <div class="cuerpo">
+      <img class="stk-carta" src="assets/${STK[n]}.webp" alt="">
       <span class="etq">Día ${n} · ${d.tipo}</span>
       <h2>${cursiva(d.titulo)}</h2>
       <div class="redes">${Object.entries(d.redes || {}).map(([r, u]) => `<a href="${u}" target="_blank" rel="noopener">Ver en ${r}</a>`).join('')}</div>
@@ -86,7 +102,6 @@ function abrirCarta(n) {
       ${d.galeria ? `<h3>Lo que usé</h3><div class="galeria">${d.galeria.map(g => `<figure><img src="${g.img}" alt="" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption>${g.pie}</figcaption></figure>`).join('')}</div>` : ''}
       ${d.prompts ? `<h3>Los prompts</h3>${d.prompts.map(p => `<div class="prompt"><div class="prompt-cab"><b>${p.titulo}</b><button class="copiar">copiar</button></div><p>${p.texto}</p></div>`).join('')}` : ''}
     </div>
-    <img class="stk-carta" src="assets/${STK[n]}.webp" alt="">
   </article>`;
   velo.classList.add('abierto');
   velo.onclick = e => {
