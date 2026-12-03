@@ -37,6 +37,7 @@ const ES = {
   nav: [
     { label: 'Sobre mí', href: '/#historia' },
     { label: 'Contenido', href: '/#contenido' },
+    { label: 'Buildmas', href: '/buildmas/' },
     { label: 'Trabaja conmigo', href: '/#caminos' },
     { label: 'Recursos', href: LINKS.recursos },
     { label: 'Marcas', href: LINKS.marcas },
@@ -141,6 +142,7 @@ const EN: Contenido = {
   nav: [
     { label: 'About', href: '/#historia' },
     { label: 'Content', href: '/#contenido' },
+    { label: 'Buildmas', href: '/buildmas/' },
     { label: 'Work with me', href: '/#caminos' },
     { label: 'Resources', href: LINKS.recursos },
     { label: 'Brands', href: LINKS.marcas },
