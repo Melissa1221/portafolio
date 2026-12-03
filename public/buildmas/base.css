@@ -65,7 +65,8 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-i
 .carta .recursos a span { color: var(--fresa); font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-size: 18px; }
 .carta .cerrar { position: absolute; top: 10px; right: 12px; font-size: 26px; width: 40px; height: 40px; z-index: 3; color: var(--vino); }
 .carta .stk-carta { position: absolute; right: 18px; bottom: 16px; width: 86px; transform: rotate(8deg); }
-@media (max-width: 680px) { .carta { grid-template-columns: 1fr; } .carta .video { aspect-ratio: 4/5; } }
+@media (max-width: 680px) { .carta { grid-template-columns: 1fr; } .carta .video { aspect-ratio: 4/5; }
+  .carta .cuerpo { position: relative; } .carta .stk-carta { top: -30px; bottom: auto; right: 14px; width: 74px; z-index: 2; } }
 
 /* aviso de día cerrado */
 .aviso { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 140%); background: var(--vino); color: var(--crema); padding: 12px 20px; border-radius: 999px; font-family: 'Helvetica Neue ME'; font-weight: 700; font-size: 15px; text-transform: lowercase; z-index: 55; transition: transform .45s cubic-bezier(.2,1.5,.4,1), opacity .3s; white-space: nowrap; opacity: 0; }
