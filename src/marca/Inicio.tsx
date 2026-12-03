@@ -4,6 +4,7 @@ import { LINKS } from './contenido'
 import { useIdioma } from './idioma'
 import { PopupBuildmas } from './PopupBuildmas'
 import { SeccionBuildmas } from './SeccionBuildmas'
+import igUltimo from './ig-ultimo.json'
 
 type Reel = { img: string; codigo: string; fecha: string; titulo: string; alt: string }
 
@@ -123,8 +124,28 @@ function Cifras() {
   )
 }
 
+/** Fecha del reel en el idioma de la web, hora de Lima («3 dic 2026» / «Dec 3, 2026»). */
+function fechaReel(iso: string, idioma: string) {
+  const f = new Intl.DateTimeFormat(idioma === 'es' ? 'es-PE' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Lima' })
+  return f.format(new Date(iso.replace(/\+0000$/, 'Z'))).replace('.', '').replace(/ de /g, ' ')
+}
+
+/** Los últimos reels salen de la API de Instagram (scripts/ig-ultimo.mjs, cada 6 h).
+ *  Si un reel tiene título escrito a mano en contenido.ts, gana ese. */
+function useReels(): Reel[] {
+  const { t, idioma } = useIdioma()
+  const aMano = new Map(t.ultimo.reels.map((r) => [r.codigo, r]))
+  if (!igUltimo.length) return t.ultimo.reels
+  return igUltimo.map((r) => {
+    const m = aMano.get(r.codigo)
+    const titulo = m?.titulo ?? r.titulo
+    return { codigo: r.codigo, img: r.img, fecha: fechaReel(r.fecha, idioma), titulo, alt: m?.alt ?? `${idioma === 'es' ? 'Portada' : 'Cover'}: ${titulo}` }
+  })
+}
+
 function Ultimo() {
   const { t } = useIdioma()
+  const reels = useReels()
   const [abierto, setAbierto] = useState<Reel | null>(null)
   return (
     <section id="contenido" className="envoltura flex scroll-mt-24 flex-col gap-8 pb-16 pt-24">
@@ -135,7 +156,7 @@ function Ultimo() {
         </a>
       </div>
       <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-        {t.ultimo.reels.map((r) => (
+        {reels.map((r) => (
           <button key={r.codigo} type="button" onClick={() => setAbierto(r)} className="group flex min-w-0 flex-col gap-3 text-left">
             <span className="relative block overflow-hidden shadow-[0_8px_20px_rgba(43,10,18,0.12)]">
               <img src={r.img} alt={r.alt} loading="lazy" className="block aspect-[9/16] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
