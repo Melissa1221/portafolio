@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buildmas — calendario de adviento de Melissa Iman</title>
+<meta name="description" content="24 días, un video y algo útil cada día: lo que construyo y aprendo en diciembre.">
+<link rel="canonical" href="https://melissaiman.com/buildmas/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Buildmas — calendario de adviento">
+<meta property="og:description" content="24 días, un video y algo útil cada día.">
+<meta property="og:url" content="https://melissaiman.com/buildmas/"><meta property="og:image" content="https://melissaiman.com/buildmas/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Opción 1 · Puertitas de galleta: la casita de la referencia, cada casilla es una puerta que se abre en 3D */
+  .luces { width: min(1100px, 100vw); margin: -6px auto -18px; }
+  .luces img { width: 100%; animation: brillan 2.4s ease-in-out infinite; }
+  @keyframes brillan { 0%, 100% { filter: drop-shadow(0 0 0 transparent) } 50% { filter: drop-shadow(0 0 12px rgba(232,51,109,.55)) saturate(1.25) brightness(1.05) } }
+  .cabecera { text-align: center; width: min(940px, 94vw); margin: 0 auto 34px; }
+  .cabecera .titulo span { display: block; font-size: .42em; margin-top: .18em; }
+  .cabecera .bajada { margin-top: 18px; }
+
+  .casa { filter: drop-shadow(0 18px 30px rgba(108,8,32,.18)); }
+  .techo { background: #D9B48D; }
+  .techo .guirnalda { position: absolute; width: 18%; bottom: 8%; }
+  .techo .g1 { left: 22%; transform: rotate(-32deg); } .techo .g2 { right: 22%; transform: rotate(32deg) scaleX(-1); }
+  .techo .dia24 { position: relative; height: calc(var(--fila) * 1.05); padding: 0 12px; background: none; overflow: visible; }
+  .techo .dia24 .num { position: static; height: 100%; }
+  .techo .dia24.cerrado { opacity: 1; }
+  .grilla { background: #D9B48D; }
+
+  .dia { overflow: visible; perspective: 900px; background: var(--tinta); animation: entra .6s cubic-bezier(.2,1.4,.4,1) backwards; animation-delay: calc(var(--i) * 35ms); }
+  .adentro { position: absolute; inset: 0; background: var(--crema) center/cover; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; border-radius: 3px; overflow: hidden; }
+  .adentro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(43,10,18,.75)); }
+  .adentro b { position: relative; z-index: 1; color: var(--crema); font-size: clamp(10px, 1.3vw, 14px); line-height: 1.05; letter-spacing: -.01em; }
+  .adentro b i { font-family: 'Instrument Serif'; font-weight: 400; color: var(--fresa-clara); }
+  .puerta { position: absolute; inset: 0; border-radius: 3px; transform-origin: left center; transition: transform .8s cubic-bezier(.3,1.25,.5,1); transform-style: preserve-3d; z-index: 2; box-shadow: inset 0 0 0 2px rgba(255,247,236,.25); }
+  .puerta::after { content: ''; position: absolute; right: 7px; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #E2B45A; } /* manija */
+  .c-vino .puerta { background: var(--vino); } .c-rosa .puerta { background: var(--rosa); } .c-crema .puerta { background: #F7DCC4; }
+  .c-vino .num .glaseado { stroke: #FFF7EC; }
+  .dia:hover .puerta { transform: rotateY(-14deg); }
+  .dia.pasado .puerta { transform: rotateY(-38deg); }
+  .dia.abierta .puerta { transform: rotateY(-108deg); }
+  .dia.hoy::before { content: ''; position: absolute; inset: -5px; border-radius: 6px; border: 3px solid var(--fresa); animation: late 1.6s ease-in-out infinite; z-index: 3; pointer-events: none; }
+  .dia.hoy::after { content: 'hoy'; position: absolute; top: -12px; right: -8px; z-index: 4; background: var(--fresa); color: #fff; font: 700 12px 'Helvetica Neue ME'; padding: 4px 9px; border-radius: 999px; transform: rotate(8deg); }
+  .dia.cerrado .stk { filter: saturate(.85); }
+  @keyframes late { 50% { transform: scale(1.035); opacity: .55 } }
+
+  .perro-pie { width: min(300px, 60vw); margin: -30px auto 0; position: relative; z-index: 3; }
+  @media (max-width: 600px) { .adentro b { display: none; } .dia.hoy::after { font-size: 10px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="/">Melissa <i>Iman</i></a><a href="/recursos/">recursos</a></nav>
+
+<div class="luces"><img src="assets/perro-luces.webp" alt="Perrito salchicha colgando luces de Navidad"></div>
+<header class="cabecera">
+  <h1 class="titulo">Buildmas <span><i>calendario de adviento</i></span></h1>
+  <p class="bajada">24 días · cada día un <b>video</b> y algo para llevarte</p>
+</header>
+
+<main class="casa">
+  <div class="techo">
+    <img class="guirnalda g1" src="assets/muerdago.webp" alt=""><img class="guirnalda g2" src="assets/bayas.webp" alt="">
+  </div>
+  <div class="grilla"></div>
+</main>
+
+<footer class="pie">hecho en Lima, con 28 °C · <a href="https://melissaiman.com">melissaiman.com</a></footer>
+<div class="velo"></div><div class="aviso"></div>
+
+<script src="base.js"></script>
+<script>
+  const VINO = new Set([1, 5, 3, 9, 11, 15, 19, 21, 22, 8]), CREMA = new Set([2, 6, 12, 16, 20, 14]);
+  const color = n => VINO.has(n) ? 'c-vino' : CREMA.has(n) ? 'c-crema' : 'c-rosa';
+  const vistos = new Set(JSON.parse(localStorage.getItem('buildmas-vistos') || '[]'));
+  const grilla = document.querySelector('.grilla');
+
+  pintarCasa(grilla);
+  for (const b of grilla.children) {
+    const n = +b.dataset.n, d = DIAS[n];
+    b.classList.add(color(n));
+    // Lo que hay detrás de la puerta: la portada del video o el sticker, con el título.
+    const fondo = d?.poster ? `style="background-image:url(${d.poster})"` : '';
+    const adentro = `<div class="adentro" ${fondo}>${d ? `<b>${cursiva(d.titulo)}</b>` : ''}</div>`;
+    const puerta = document.createElement('div'); puerta.className = 'puerta';
+    puerta.append(...b.querySelectorAll('.num, .stk'));
+    b.insertAdjacentHTML('afterbegin', adentro); b.append(puerta);
+    if (vistos.has(n) && b.classList.contains('pasado')) b.classList.add('abierta');
+  }
+  // El 24 vive en el techo.
+  const techo = document.querySelector('.techo');
+  techo.insertAdjacentHTML('beforeend', `<button class="dia dia24 ${estado(24)}" data-n="24" aria-label="Día 24">${numero(24)}</button>`);
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.dia'); if (!b) return;
+    const n = +b.dataset.n;
+    if (b.classList.contains('cerrado')) return avisar(b, n);
+    if (b.classList.contains('abierta')) return abrirCarta(n);
+    b.classList.add('abierta'); vistos.add(n);
+    localStorage.setItem('buildmas-vistos', JSON.stringify([...vistos]));
+    setTimeout(() => abrirCarta(n), 650);
+  });
+  nieve();
+</script>
+</body>
+</html>
